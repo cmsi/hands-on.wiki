@@ -31,10 +31,11 @@ ifort64_mp/にインストールされたものを使う。
 Makefileの書き換え
  * コンパイラ：Intel+MVAPICH2
  * fftw3とACMLのリンク：リンク時・実行時のエラー防止のため、フルパスを指定して静的にリンクする。
-> 
+```
     CC      = mpicc -O3 -xHOST -ip -no-prec-div -openmp -I${HOME}/fftw-3.3.4/include -I${HOME}/acml-5-3-1-ifort-   64bit/ifort64_mp/include
     FC      = mpif90 -O3 -xHOST -ip -no-prec-div -openmp
     LIB     = ${HOME}/fftw-3.3.4/lib/libfftw3.a ${HOME}/acml-5-3-1-ifort-64bit/ifort64_mp/lib/libacml_mp.a -lmpifort
+```
 
 ## 実行方法
 ### OpenMX
