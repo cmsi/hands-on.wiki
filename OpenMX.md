@@ -30,19 +30,20 @@ ifort64_mp/にインストールされたものを使う。
 ### OpenMXのビルド
 Makefileの書き換え
  * コンパイラ：Intel+MVAPICH2
- * fftw3とACMLのライブラリを静的にリンクする
+ * fftw3とACMLのリンク：リンク時・実行時のエラー防止のため、フルパスを指定して静的にリンクする。
+
     CC      = mpicc -O3 -xHOST -ip -no-prec-div -openmp -I${HOME}/fftw-3.3.4/include -I${HOME}/acml-5-3-1-ifort-   64bit/ifort64_mp/include
     FC      = mpif90 -O3 -xHOST -ip -no-prec-div -openmp
-    #LIB    = $HOME/fftw-3.3.4/lib/libfftw3.a -L$HOME/ACML5.3.0/ifort64_mp/lib -lacml_mp -Wl,-   rpath=$HOME/ACML5.3.0/ifort64_mp/lib                                    
     LIB     = ${HOME}/fftw-3.3.4/lib/libfftw3.a ${HOME}/acml-5-3-1-ifort-64bit/ifort64_mp/lib/libacml_mp.a -lmpifort
 
-## 実行ファイル
+## 実行方法
 ### OpenMX
- * 共通にインストールされた実行ファイルを用いる
+ * 共通ディレクトリ(/opt/nano/openmx/openmx)にインストールされた実行ファイルを用いる
     mpirun -np 8 openmx -runtest -nt 2
  * 各ユーザのworkディレクトリで：mpirun -np 8 ./openmx -runtest -nt 2
 
     /opt/nano/openmx/openmx　　　　　fftw3とACMLのライブラリを静的にリンクした実行ファイルがあり
+
 ### XCrysden
     /opt/nano/XCrySDen-1.5.25-bin-semishared
 
