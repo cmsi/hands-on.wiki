@@ -37,24 +37,28 @@ Makefileの書き換え
     LIB     = ${HOME}/fftw-3.3.4/lib/libfftw3.a ${HOME}/acml-5-3-1-ifort-64bit/ifort64_mp/lib/libacml_mp.a -lmpifort
 
 ## 実行ファイル
- * openmx
+### OpenMX
+ * 共通にインストールされた実行ファイルを用いる
+    mpirun -np 8 openmx -runtest -nt 2
+ * 各ユーザのworkディレクトリで：mpirun -np 8 ./openmx -runtest -nt 2
+
     /opt/nano/openmx/openmx　　　　　fftw3とACMLのライブラリを静的にリンクした実行ファイルがあり
- * XCrysden
+### XCrysden
     /opt/nano/XCrySDen-1.5.25-bin-semishared
 
 openmxとxcrydenの実行ファイルにパスを通すには、以下を実行する。
 
     source /opt/nano/openmx/openmx_vars.sh
 
-これは、全ゲストアカウントの.bashrcに書き込んでおく。
+これは、ゲストアカウントの作成時に.bashrcに追記しておく。
 
-## 講習会資料などの置き場所
+## 講習会資料の置き場所
 
     /home/hands-on/openmx
 
 ## 注意点
  * 講師の公開鍵を全ゲストアカウントに登録
- * 全ゲストアカウントにOpenMXのソース一式（コンパイルしたものをコピー）を置く。
+ * 全ゲストアカウントにOpenMXのソース一式（ビルドしたものをコピー）を置く。
    インストールを試したい参加者は、make cleanしてからインスールしてもらう。
  * 全ゲストアカウントの計算ノードでテスト
    * OpenMXに関して
