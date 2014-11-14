@@ -37,9 +37,16 @@ FC      = mpif90 -O3 -xHOST -ip -no-prec-div -openmp
 LIB     = ${HOME}/fftw-3.3.4/lib/libfftw3.a ${HOME}/acml-5-3-1-ifort-64bit/ifort64_mp/lib/libacml_mp.a -lmpifort
 ```
 
-## 実行方法
+## 実行テスト
+### 実行ファイルのパスの通し方
+openmxとxcrydenの実行ファイルにパスを通すには、以下を実行する。
+
+    source /opt/nano/openmx/openmx_vars.sh
+
+これは、ゲストアカウントの作成時に.bashrcに追記しておく。
+
 ### OpenMX
- * 共通ディレクトリ(/opt/nano/openmx/openmx)にインストールされた実行ファイルを用いる
+ * パスが通っている（/opt/nano/openmx/にあり）
 ```
 mpirun -np 8 openmx -runtest -nt 2
 ```
@@ -47,33 +54,25 @@ mpirun -np 8 openmx -runtest -nt 2
 ```
 mpirun -np 8 ./openmx -runtest -nt 2
 ```
-    /opt/nano/openmx/openmx　　　　　fftw3とACMLのライブラリを静的にリンクした実行ファイルがあり
 
 ### XCrysden
+ファイルのありか： /opt/nano/XCrySDen-1.5.25-bin-semishared
+実行コマンド：
 ```
 xcrysden
 ```
-    /opt/nano/XCrySDen-1.5.25-bin-semishared
 
-openmxとxcrydenの実行ファイルにパスを通すには、以下を実行する。
-
-    source /opt/nano/openmx/openmx_vars.sh
-
-これは、ゲストアカウントの作成時に.bashrcに追記しておく。
 
 ## 講習会資料の置き場所
 
     /home/hands-on/openmx
 
-## 注意点
+## 準備の注意点
  * 講師の公開鍵を全ゲストアカウントに登録
  * 全ゲストアカウントにOpenMXのソース一式（ビルドしたものをコピー）を置く。
-   インストールを試したい参加者は、make cleanしてからインスールしてもらう。
+   インストールを試したい受講者は、make cleanしてからインスールしてもらう。
  * 全ゲストアカウントの計算ノードでテスト
-   * OpenMXに関して
-     * 共通にインストールされた実行ファイルを用いる：mpirun -np 8 openmx -runtest -nt 2
-     * 各ユーザのworkディレクトリで：mpirun -np 8 ./openmx -runtest -nt 2
+   * OpenMX
    * XCrysden
-
  * 講師が作成した.datファイルを全ゲストアカウントにコピー
  * マシンをセットアップ（神戸拠点３台＋２台）
