@@ -9,16 +9,9 @@ openmxとxcrydenの実行ファイルにパスを通すには、以下を実行�
 
 これは、全ゲストアカウントの.bashrcに書き込んでおく。
 
-## phi＠神戸（Intel+MVAPICH2）でのコンパイル方法
+## インストール方法（phi＠神戸）
 
-    # phi@CMSI Kobe (static libraries spcified by fullpath)  fftw-3.3.4 & acml5.3.1-ifort64                                                                            
-    CC      = mpicc -O3 -xHOST -ip -no-prec-div -openmp -I${HOME}/fftw-3.3.4/include -I${HOME}/acml-5-3-1-ifort-   64bit/ifort64_mp/include
-    FC      = mpif90 -O3 -xHOST -ip -no-prec-div -openmp
-    #LIB    = $HOME/fftw-3.3.4/lib/libfftw3.a -L$HOME/ACML5.3.0/ifort64_mp/lib -lacml_mp -Wl,-   rpath=$HOME/ACML5.3.0/ifort64_mp/lib                                    
-    LIB     = ${HOME}/fftw-3.3.4/lib/libfftw3.a ${HOME}/acml-5-3-1-ifort-64bit/ifort64_mp/lib/libacml_mp.a -lmpifort
-
-
-## FFTW3
+### FFTW3
     wget http://www.fftw.org/fftw-3.3.4.tar.gz
     tar xzf fftw-3.3.4.tar.gz
     cd fftw-3.3.4
@@ -27,7 +20,7 @@ openmxとxcrydenの実行ファイルにパスを通すには、以下を実行�
     make all
 
 
-## ACMLのインストール
+### ACML
 以下より、acml-5-3-1-ifort-64bit.tgzをダウンロード
 
 http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml/acml-downloads-resources/
@@ -44,6 +37,14 @@ END USER LICENSE AGREEMENTに対して、acceptをキー入力する。
 ifort64_mp/にインストールされたものを使う。
 
 フルパスは、$HOME/acml-5-3-1-ifort-64bit/ifort64_mp/lib/
+
+### OpenMX（Intel+MVAPICH2）でのコンパイル方法
+
+    # phi@CMSI Kobe (static libraries spcified by fullpath)  fftw-3.3.4 & acml5.3.1-ifort64                                                                            
+    CC      = mpicc -O3 -xHOST -ip -no-prec-div -openmp -I${HOME}/fftw-3.3.4/include -I${HOME}/acml-5-3-1-ifort-   64bit/ifort64_mp/include
+    FC      = mpif90 -O3 -xHOST -ip -no-prec-div -openmp
+    #LIB    = $HOME/fftw-3.3.4/lib/libfftw3.a -L$HOME/ACML5.3.0/ifort64_mp/lib -lacml_mp -Wl,-   rpath=$HOME/ACML5.3.0/ifort64_mp/lib                                    
+    LIB     = ${HOME}/fftw-3.3.4/lib/libfftw3.a ${HOME}/acml-5-3-1-ifort-64bit/ifort64_mp/lib/libacml_mp.a -lmpifort
 
 ## 講習会資料などの置き場所
 
