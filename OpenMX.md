@@ -1,14 +1,3 @@
-## 実行ファイルのありか
-
-    /opt/nano/openmx/　　　　　fftw3とACMLのライブラリを静的にリンクした実行ファイルがあり
-    /opt/nano/XCrySDen-1.5.25-bin-semishared
-
-openmxとxcrydenの実行ファイルにパスを通すには、以下を実行する。
-
-    source /opt/nano/openmx/openmx_vars.sh
-
-これは、全ゲストアカウントの.bashrcに書き込んでおく。
-
 ## インストール方法（phi＠神戸）
 
 ### FFTW3
@@ -38,13 +27,26 @@ ifort64_mp/にインストールされたものを使う。
 
 フルパスは、$HOME/acml-5-3-1-ifort-64bit/ifort64_mp/lib/
 
-### OpenMX（Intel+MVAPICH2）でのコンパイル方法
-
-    # phi@CMSI Kobe (static libraries spcified by fullpath)  fftw-3.3.4 & acml5.3.1-ifort64                                                                            
+### OpenMXのビルド
+Makefileの書き換え
+ * コンパイラ：Intel+MVAPICH2
+ * fftw3とACMLのライブラリを静的にリンクする
     CC      = mpicc -O3 -xHOST -ip -no-prec-div -openmp -I${HOME}/fftw-3.3.4/include -I${HOME}/acml-5-3-1-ifort-   64bit/ifort64_mp/include
     FC      = mpif90 -O3 -xHOST -ip -no-prec-div -openmp
     #LIB    = $HOME/fftw-3.3.4/lib/libfftw3.a -L$HOME/ACML5.3.0/ifort64_mp/lib -lacml_mp -Wl,-   rpath=$HOME/ACML5.3.0/ifort64_mp/lib                                    
     LIB     = ${HOME}/fftw-3.3.4/lib/libfftw3.a ${HOME}/acml-5-3-1-ifort-64bit/ifort64_mp/lib/libacml_mp.a -lmpifort
+
+## 実行ファイル
+ * openmx
+    /opt/nano/openmx/openmx　　　　　fftw3とACMLのライブラリを静的にリンクした実行ファイルがあり
+ * XCrysden
+    /opt/nano/XCrySDen-1.5.25-bin-semishared
+
+openmxとxcrydenの実行ファイルにパスを通すには、以下を実行する。
+
+    source /opt/nano/openmx/openmx_vars.sh
+
+これは、全ゲストアカウントの.bashrcに書き込んでおく。
 
 ## 講習会資料などの置き場所
 
