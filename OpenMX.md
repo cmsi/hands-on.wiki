@@ -1,9 +1,8 @@
-= 実行ファイルのありか =
+## 実行ファイルのありか
 
-{{{
-/opt/nano/openmx/　　　　　fftw3とACMLのライブラリを静的にリンクした実行ファイルがあり
-/opt/nano/XCrySDen-1.5.25-bin-semishared
-}}}
+    /opt/nano/openmx/　　　　　fftw3とACMLのライブラリを静的にリンクした実行ファイルがあり
+    /opt/nano/XCrySDen-1.5.25-bin-semishared
+
 
 
 openmxとxcrydenの実行ファイルにパスを通すには、以下を実行する。
@@ -12,7 +11,7 @@ source /opt/nano/openmx/openmx_vars.sh
 }}}
 これは、全ゲストアカウントの.bashrcに書き込んでおく。
 
-= phi＠神戸（Intel+MVAPICH2）でのコンパイル方法 =
+# phi＠神戸（Intel+MVAPICH2）でのコンパイル方法
 {{{
 # phi@CMSI Kobe (static libraries spcified by fullpath)  fftw-3.3.4 & acml5.3.1-ifort64                                                                            
 CC      = mpicc -O3 -xHOST -ip -no-prec-div -openmp -I${HOME}/fftw-3.3.4/include -I${HOME}/acml-5-3-1-ifort-64bit/ifort64_mp/include
