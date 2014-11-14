@@ -3,26 +3,30 @@
 ## インストール方法（phi＠神戸）
 
 ### FFTW3
-    wget http://www.fftw.org/fftw-3.3.4.tar.gz
-    tar xzf fftw-3.3.4.tar.gz
-    cd fftw-3.3.4
-    ./configure CC=icc --prefix=${HOME}/compile_keisan_node/fftw-3.3.4
-    make
-    make all
-
+```
+wget http://www.fftw.org/fftw-3.3.4.tar.gz
+tar xzf fftw-3.3.4.tar.gz
+cd fftw-3.3.4
+./configure CC=icc --prefix=${HOME}/compile_keisan_node/fftw-3.3.4
+make
+make all
+```
 
 ### ACML
 以下より、acml-5-3-1-ifort-64bit.tgzをダウンロード
 
 http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml/acml-downloads-resources/
+
 ライセンス条件が表示された後、acceptをクリックする。
 
-    mkdir acml-5-3-1-ifort-64bit
-    cd acml-5-3-1-ifort-64bit
+```
+mkdir acml-5-3-1-ifort-64bit
+cd acml-5-3-1-ifort-64bit
 
-    tar zxv ../acml-5-3-1-ifort-64bit.tgz
-    tar zxf contents-acml-5-3-1-ifort-64bit.tgz
-    ./install-acml-5-3-1-ifort-64bit.sh
+tar zxv ../acml-5-3-1-ifort-64bit.tgz
+tar zxf contents-acml-5-3-1-ifort-64bit.tgz
+./install-acml-5-3-1-ifort-64bit.sh
+```
 
 END USER LICENSE AGREEMENTに対して、acceptをキー入力する。
 ifort64_mp/にインストールされたものを使う。
