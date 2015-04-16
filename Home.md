@@ -4,6 +4,7 @@ Welcome to the CMSI Hands-on Wiki!
  * 神戸拠点
    * [OpenMX](wiki/OpenMX)
    * [XCrysDen](wiki/XCrysDen)
+   * [ERmod](wiki/ERmod)
 
 ## 講習会の行い方 / How to do good hands-on
 * [概要](講習会の行い方、概要) / [Overview](wiki/Overview,-How-to-do-good-hands-on)
